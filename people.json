@@ -1,0 +1,11 @@
+[
+ {"id":"mohammed","name":{"ar":"محمد السقاف","en":"Mohammed Alsaggaf"},"short":{"ar":"محمد","en":"Mohammed"},
+  "line":{"ar":"Set Decorator للسينما والتلفزيون والإعلانات","en":"Set decorator for film, TV and commercials"},
+  "url":"https://m7md.alsaggaf.net/","colors":["#0e0204","#800d12","#ff6b54"],"font":"Rak","clip":0,"tone":"who0"},
+ {"id":"saleh","name":{"ar":"صالح السقاف","en":"Saleh Al Saggaf"},"short":{"ar":"صالح","en":"Saleh"},
+  "line":{"ar":"مهندس برمجيات و Team Lead","en":"Senior Software Engineer & Team Lead"},
+  "url":"https://salehalsaggaf.me/","colors":["#071006","#2f5230","#9fd49a"],"font":"Pix","clip":1,"tone":"who1"},
+ {"id":"ahmed","name":{"ar":"أحمد","en":"Ahmed"},"short":{"ar":"أحمد","en":"Ahmed"},
+  "line":{"ar":"رسام وجوه ومانجا","en":"Faces and manga"},
+  "url":"https://ahmed.alsaggaf.net/","langParam":true,"colors":["#08041a","#4524a8","#c4a8ff"],"font":"Lal","clip":2,"tone":"who2"}
+]

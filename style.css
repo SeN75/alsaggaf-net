@@ -1,0 +1,59 @@
+@font-face{font-family:Pix;src:url(fonts/pix.woff2);font-display:swap}
+@font-face{font-family:Rak;src:url(fonts/rak-ar.woff2);font-display:swap;unicode-range:U+0600-06FF,U+FB50-FEFF}
+@font-face{font-family:Rak;src:url(fonts/rak-la.woff2);font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:Lal;src:url(fonts/lal-ar.woff2);font-display:swap;unicode-range:U+0600-06FF,U+FB50-FEFF}
+@font-face{font-family:Lal;src:url(fonts/lal-la.woff2);font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:Plex;src:url(fonts/plex-ar.woff2);font-display:swap;unicode-range:U+0600-06FF,U+FB50-FEFF}
+@font-face{font-family:Plex;src:url(fonts/plex-la.woff2);font-display:swap;unicode-range:U+0000-00FF}
+*{box-sizing:border-box}
+html,body{margin:0;background:#050505;color:#ddd;font:16px/1.5 Plex,Tahoma,sans-serif}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+a{color:inherit;text-decoration:none}
+nav i{font-style:normal;display:block}
+nav .this,nav .name{display:inline}
+button{font:inherit;font-size:14px;color:#e6e6e6;background:#0009;border:1px solid #fff4;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:#fffb}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* no JavaScript or no WebGL: the picture, then three plain links */
+html:not(.live) body::before{content:"";display:block;width:100%;aspect-ratio:1200/630;max-height:70vh;background:url(share.jpg) center/contain no-repeat}
+html:not(.live) nav{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 56px;padding:28px 20px 48px}
+html:not(.live) nav a{color:var(--c);text-align:center}
+html:not(.live) .name{font:36px/1.2 var(--f),Tahoma}
+html:not(.live) .this,html:not(.live) .go,html:not(.live) .ui,html:not(.live) canvas,html:not(.live) #end{display:none}
+html:not(.live) nav a:focus-visible{outline:2px solid;outline-offset:8px}
+html:not(.live) .lab{position:static;display:block;opacity:1}
+html:not(.live) .lab .line{display:block;font-size:15px}
+html:not(.live) .lab .this{display:none}
+
+.live,.live body{height:100%;overflow:hidden;overscroll-behavior:none}
+.live body{position:fixed;inset:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.live canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .7s;touch-action:pan-y pinch-zoom}
+.ready canvas{opacity:1}
+.live nav a{outline:0;-webkit-tap-highlight-color:transparent}
+.hit{position:absolute;left:0;top:0;touch-action:pan-y pinch-zoom}
+.lab{position:absolute;left:0;top:0;color:var(--c);text-align:center;white-space:nowrap;text-shadow:0 0 5px #000,0 0 14px #000,0 2px 0 #000;transition:opacity .25s;opacity:.7}
+.lab .name,.lab .this{font:var(--fs,34px)/1.15 var(--f),Tahoma}
+.lab .this{font-family:Plex,Tahoma;font-size:calc(var(--fs)*.5);display:none}
+.lab .line,.lab .go{display:none;font-size:clamp(13px,calc(var(--fs)*.36),17px);line-height:1.45}
+.lab .line{color:#eee}
+.on .lab{opacity:1}
+.on .lab .this{display:inline}
+.on .lab .line,.on .lab .go{display:block}
+.off .lab{opacity:.5}
+nav a:focus-visible .name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+.tall .lab{opacity:0;pointer-events:none}
+.tall .on .lab,.tall.all .lab{opacity:1;pointer-events:auto}
+.tall.all .lab{padding:6px 28px}
+.ui{position:absolute;z-index:3;display:flex;gap:8px;transition:opacity .2s}
+#top{top:calc(14px + env(safe-area-inset-top));inset-inline-start:calc(16px + env(safe-area-inset-left))}
+#bar{display:none;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:center;gap:18px}
+.tall #bar{display:flex}
+.tall.all #bar{display:none}
+#dots{display:flex;direction:ltr}
+#dots button{min-height:44px;width:30px;padding:0;border:0;background:none;display:grid;place-items:center}
+#dots button::after{content:"";width:9px;height:9px;background:var(--c);opacity:.4}
+#dots button[aria-current=true]::after{width:18px;opacity:1}
+.diving .lab,.diving .ui{opacity:0!important;pointer-events:none}
+#end{position:absolute;inset:0;z-index:5;opacity:0;pointer-events:none;transition:opacity .28s}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}#end{transition-duration:.25s!important}}
